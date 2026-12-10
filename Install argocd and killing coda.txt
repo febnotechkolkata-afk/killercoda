@@ -6,6 +6,7 @@ PATH_NAME="argo-helm"
 helm repo add argo "https://${SUB}.github.io/${PATH_NAME}"
 helm repo update
 helm install argocd argo/argo-cd --namespace argocd --create-namespace
+helm install argocd-image-updater argo/argocd-image-updater --namespace argocd
 
 
 Patch argocd :
