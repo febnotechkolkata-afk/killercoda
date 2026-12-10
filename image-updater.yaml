@@ -1,0 +1,18 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: killingcoda-updater
+  namespace: argocd
+spec:
+  writeBackConfig:
+    method: "argocd"
+  applicationRefs:
+    - namePattern: "killingcoda"
+      images:
+        - alias: "killingcoda"
+          imageName: "febnotechkolkata/killingcoda:latest"
+          commonUpdateSettings:
+            updateStrategy: "digest"
+          manifestTargets:
+            kustomize:
+              name: "febnotechkolkata/killingcoda"
